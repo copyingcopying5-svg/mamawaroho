@@ -1,65 +1,236 @@
 import Image from "next/image";
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+export default function ONGWebsiteMockup() { return ( <div className="min-h-screen bg-white text-gray-800"> {/* HERO SECTION */} <section className="relative overflow-hidden bg-gradient-to-br from-green-700 via-emerald-600 to-teal-700 text-white"> <div className="absolute inset-0 bg-black/20"></div>
+
+<div className="relative max-w-7xl mx-auto px-6 py-24 lg:py-32">
+      <nav className="flex items-center justify-between mb-16">
+        <div>
+          <h1 className="text-2xl font-bold tracking-wide">Orphelinat MAMA WA ROHO</h1>
+        </div>
+
+        <div className="hidden md:flex items-center gap-8 text-sm font-medium">
+          <a href="#" className="hover:text-green-200 transition">Accueil</a>
+          <a href="#" className="hover:text-green-200 transition">Nos Actions</a>
+          <a href="#" className="hover:text-green-200 transition">À propos</a>
+          <a href="#" className="hover:text-green-200 transition">Contact</a>
+        </div>
+
+        <button className="bg-white text-green-700 px-5 py-3 rounded-2xl font-semibold shadow-lg hover:scale-105 transition">
+          Faire un don
+        </button>
+      </nav>
+
+      <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p className="uppercase tracking-[0.3em] text-sm text-green-100 mb-4">
+            Offrir un avenir meilleur aux enfants.
           </p>
+
+          <h2 className="text-5xl lg:text-7xl font-black leading-tight mb-6">
+            Chaque don apporte de l’espoir.
+          </h2>
+
+          <p className="text-lg text-green-50 leading-relaxed mb-8 max-w-xl">
+            Nous accueillons, protègons et accompagnons les enfants vulnérables afin de leur offrir un environnement sûr, une éducation de qualité et une chance de construire leur avenir.
+          </p>
+
+          <div className="flex flex-wrap gap-4">
+            <button className="bg-white text-green-700 px-7 py-4 rounded-2xl font-bold shadow-xl hover:scale-105 transition">
+              Donner maintenant
+            </button>
+
+            <button className="border border-white/40 px-7 py-4 rounded-2xl font-semibold hover:bg-white/10 transition">
+              Découvrir nos actions
+            </button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div>
+          <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-[32px] p-8 shadow-2xl">
+            <div className="bg-white rounded-3xl p-8 text-gray-800">
+              <div className="flex justify-between items-center mb-8">
+                <h3 className="text-2xl font-bold">Faire un don</h3>
+                <div className="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">
+                  Sécurisé
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 mb-6">
+                {[10, 25, 50].map((amount) => (
+                  <button
+                    key={amount}
+                    className="bg-gray-100 hover:bg-green-100 hover:text-green-700 transition rounded-2xl py-4 font-bold"
+                  >
+                    ${amount}
+                  </button>
+                ))}
+              </div>
+
+              <input
+                type="text"
+                placeholder="Montant personnalisé"
+                className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
+              />
+
+              <input
+                type="text"
+                placeholder="Nom complet"
+                className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
+              />
+
+              <input
+                type="email"
+                placeholder="Adresse email"
+                className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
+              />
+
+              <button className="w-full bg-green-600 hover:bg-green-700 transition text-white py-4 rounded-2xl font-bold text-lg shadow-lg">
+                Continuer le don
+              </button>
+
+              <p className="text-sm text-gray-500 text-center mt-4">
+                Paiement via Mobile Money, Visa, PayPal ou Stripe.
+              </p>
+            </div>
+          </div>
         </div>
-      </main>
+      </div>
     </div>
-  );
-}
+  </section>
+
+  {/* IMPACT SECTION */}
+  <section className="py-24 bg-gray-50">
+    <div className="max-w-7xl mx-auto px-6">
+      <div className="text-center mb-16">
+        <p className="text-green-600 font-semibold uppercase tracking-[0.25em] mb-4">
+          Notre impact
+        </p>
+
+        <h3 className="text-4xl lg:text-5xl font-black mb-6">
+          Ensemble, nous faisons la différence.
+        </h3>
+
+        <p className="max-w-2xl mx-auto text-lg text-gray-600">
+          Grâce aux dons et aux partenaires, nous aidons des centaines de familles chaque année.
+        </p>
+      </div>
+
+      <div className="grid md:grid-cols-3 gap-8">
+        {[
+          {
+            title: '22+',
+            desc: 'Enfants accompagnés',
+          },
+          {
+            title: '12+',
+            desc: 'Garçons',
+          },
+          {
+            title: '10+',
+            desc: 'Filles',
+          },
+        ].map((item, index) => (
+          <div
+            key={index}
+            className="bg-white rounded-[28px] p-10 shadow-sm hover:shadow-xl transition"
+          >
+            <h4 className="text-5xl font-black text-green-600 mb-4">
+              {item.title}
+            </h4>
+            <p className="text-lg text-gray-600">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* PROGRAMS SECTION */}
+  <section className="py-24 bg-white">
+    <div className="max-w-7xl mx-auto px-6">
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16">
+        <div>
+          <p className="text-green-600 uppercase tracking-[0.25em] font-semibold mb-4">
+            Nos programmes
+          </p>
+
+          <h3 className="text-4xl lg:text-5xl font-black max-w-2xl">
+            Accompagnement des enfants dans tous les aspects de leur vie.
+          </h3>
+        </div>
+
+        <p className="text-lg text-gray-600 max-w-xl">
+          Nous accompagnons les enfants dans tous les aspects de leur vie.
+        </p>
+      </div>
+
+      <div className="grid lg:grid-cols-3 gap-8">
+        {[
+          {
+            title: 'Éducation',
+            desc: 'Soutien scolaire et accès à l école.',
+          },
+          {
+            title: 'Santé',
+            desc: 'Soins médicaux et suivi sanitaire.',
+          },
+          {
+            title: 'Aide alimentaire',
+            desc: 'Repas équilibrés et aide nutritionnelle.',
+          },
+        ].map((card, index) => (
+          <div
+            key={index}
+            className="rounded-[30px] overflow-hidden shadow-lg hover:shadow-2xl transition border border-gray-100"
+          >
+            <div className="h-56 bg-gradient-to-br from-green-400 to-teal-500"></div>
+
+            <div className="p-8">
+              <h4 className="text-2xl font-bold mb-4">{card.title}</h4>
+              <p className="text-gray-600 leading-relaxed mb-6">{card.desc}</p>
+
+              <button className="text-green-700 font-bold hover:underline">
+                En savoir plus →
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* CTA SECTION */}
+  <section className="py-24 px-6">
+    <div className="max-w-6xl mx-auto bg-gradient-to-r from-green-700 to-emerald-600 rounded-[40px] p-12 lg:p-20 text-white text-center shadow-2xl">
+      <h3 className="text-4xl lg:text-6xl font-black leading-tight mb-6">
+        Votre générosité peut transformer une vie.
+      </h3>
+
+      <p className="text-lg lg:text-xl text-green-50 max-w-3xl mx-auto mb-10">
+        Rejoignez notre mission et participez au changement à travers vos dons et votre soutien.
+      </p>
+
+      <button className="bg-white text-green-700 px-10 py-5 rounded-2xl text-lg font-bold hover:scale-105 transition shadow-xl">
+        Soutenir l’orphelinat
+      </button>
+    </div>
+  </section>
+
+  {/* FOOTER */}
+  <footer className="bg-gray-950 text-gray-400 py-12">
+    <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row gap-8 justify-between items-center">
+      <div>
+        <h4 className="text-white text-2xl font-bold mb-2">Orphelinat MAMA WA ROHO</h4>
+        <p>© 2026 Tous droits réservés.</p>
+      </div>
+
+      <div className="flex gap-6 text-sm">
+        <a href="#" className="hover:text-white transition">Facebook</a>
+        <a href="#" className="hover:text-white transition">Instagram</a>
+        <a href="#" className="hover:text-white transition">YouTube</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+) }
+
