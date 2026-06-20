@@ -4,8 +4,21 @@ export default function ONGWebsiteMockup() { return ( <div className="min-h-scre
 
 <div className="relative max-w-7xl mx-auto px-6 py-24 lg:py-32">
       <nav className="flex items-center justify-between mb-16">
-        <div>
-          <h1 className="text-2xl font-bold tracking-wide">Orphelinat MAMA WA ROHO</h1>
+        <div className="flex items-center gap-4">
+          <Image
+            src="/logo.png"
+            alt="Logo Orphelinat MAMA WA ROHO"
+            width={60}
+            height={60}
+            className="rounded-full object-cover"
+          />
+
+          <div>
+            <h1 className="text-2xl font-bold tracking-wide">
+              Orphelinat MAMA WA ROHO
+            </h1>
+
+          </div>
         </div>
 
         <div className="hidden md:flex items-center gap-8 text-sm font-medium">
