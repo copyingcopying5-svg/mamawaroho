@@ -1,40 +1,6 @@
-"use client";
-
-import { useState } from "react";
-
 import Image from "next/image";
 
-export default function ONGWebsiteMockup() { 
-  
-  const [customAmount, setCustomAmount] = useState("");
-
-  const handleStripePayment = async () => {
-  try {
-    const response = await fetch(
-      "/api/create-checkout-session",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-
-        body: JSON.stringify({
-          amount: customAmount,
-        }),
-      }
-    );
-
-    const data = await response.json();
-
-    if (data.url) {
-      window.location.href = data.url;
-    }
-  } catch (error) {
-    console.error(error);
-  }
-};
-
-  return ( <div className="min-h-screen bg-white text-gray-800"> {/* HERO SECTION */} <section className="relative overflow-hidden bg-gradient-to-br from-green-700 via-emerald-600 to-teal-700 text-white"> <div className="absolute inset-0 bg-black/20"></div>
+export default function ONGWebsiteMockup() { return ( <div className="min-h-screen bg-white text-gray-800"> {/* HERO SECTION */} <section className="relative overflow-hidden bg-gradient-to-br from-green-700 via-emerald-600 to-teal-700 text-white"> <div className="absolute inset-0 bg-black/20"></div>
 
 <div className="relative max-w-7xl mx-auto px-6 py-24 lg:py-32">
       <nav className="flex items-center justify-between mb-16">
