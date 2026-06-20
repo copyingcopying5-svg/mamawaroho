@@ -1,6 +1,40 @@
+"use client";
+
+import { useState } from "react";
+
 import Image from "next/image";
 
-export default function ONGWebsiteMockup() { return ( <div className="min-h-screen bg-white text-gray-800"> {/* HERO SECTION */} <section className="relative overflow-hidden bg-gradient-to-br from-green-700 via-emerald-600 to-teal-700 text-white"> <div className="absolute inset-0 bg-black/20"></div>
+export default function ONGWebsiteMockup() { 
+  
+  const [customAmount, setCustomAmount] = useState("");
+
+  const handleStripePayment = async () => {
+  try {
+    const response = await fetch(
+      "/api/create-checkout-session",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify({
+          amount: customAmount,
+        }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (data.url) {
+      window.location.href = data.url;
+    }
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+  return ( <div className="min-h-screen bg-white text-gray-800"> {/* HERO SECTION */} <section className="relative overflow-hidden bg-gradient-to-br from-green-700 via-emerald-600 to-teal-700 text-white"> <div className="absolute inset-0 bg-black/20"></div>
 
 <div className="relative max-w-7xl mx-auto px-6 py-24 lg:py-32">
       <nav className="flex items-center justify-between mb-16">
@@ -23,26 +57,17 @@ export default function ONGWebsiteMockup() { return ( <div className="min-h-scre
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         <div>
           <p className="uppercase tracking-[0.3em] text-sm text-green-100 mb-4">
-            Offrir un avenir meilleur aux enfants.
+            Pour l'achat d'une parcelle.
           </p>
 
           <h2 className="text-5xl lg:text-7xl font-black leading-tight mb-6">
-            Chaque don apporte de l’espoir.
+            Chaque don compte.
           </h2>
 
           <p className="text-lg text-green-50 leading-relaxed mb-8 max-w-xl">
-            Nous accueillons, protègons et accompagnons les enfants vulnérables afin de leur offrir un environnement sûr, une éducation de qualité et une chance de construire leur avenir.
+            1$, 5$, 10$, 50$ quelle que soit la somme que vous choissez d'offrir, votre geste compte et participe à bâtir un espace sûr pour ces enfants.
           </p>
 
-          <div className="flex flex-wrap gap-4">
-            <button className="bg-white text-green-700 px-7 py-4 rounded-2xl font-bold shadow-xl hover:scale-105 transition">
-              Donner maintenant
-            </button>
-
-            <button className="border border-white/40 px-7 py-4 rounded-2xl font-semibold hover:bg-white/10 transition">
-              Découvrir nos actions
-            </button>
-          </div>
         </div>
 
         <div>
@@ -84,13 +109,39 @@ export default function ONGWebsiteMockup() { return ( <div className="min-h-scre
                 className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
               />
 
-              <button className="w-full bg-green-600 hover:bg-green-700 transition text-white py-4 rounded-2xl font-bold text-lg shadow-lg">
-                Continuer le don
-              </button>
+              <input
+                type="tel"
+                placeholder="Numéro de téléphone"
+                className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
+              />
 
-              <p className="text-sm text-gray-500 text-center mt-4">
-                Paiement via Mobile Money, Visa, PayPal ou Stripe.
-              </p>
+              <div className="space-y-3 mb-6">
+                <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4">
+                  <p className="font-bold text-blue-700">Airtel Money</p>
+                  <p className="text-gray-700">+243 000 000 001</p>
+                </div>
+
+                <div className="bg-orange-50 border border-orange-100 rounded-2xl p-4">
+                  <p className="font-bold text-orange-600">Orange Money</p>
+                  <p className="text-gray-700">+243 000 000 002</p>
+                </div>
+
+                <div className="bg-green-50 border border-green-100 rounded-2xl p-4">
+                  <p className="font-bold text-green-700">M-Pesa</p>
+                  <p className="text-gray-700">+243 000 000 003</p>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <button className="w-full bg-green-600 hover:bg-green-700 transition text-white py-4 rounded-2xl font-bold text-lg shadow-lg">
+                  Confirmer le don Mobile Money
+                </button>
+
+                <button className="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-4 rounded-2xl font-bold shadow-lg">
+                  Payer avec PayPal
+                </button>
+              </div>
+
             </div>
           </div>
         </div>
