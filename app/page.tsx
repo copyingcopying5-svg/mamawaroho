@@ -1,6 +1,57 @@
-import Image from "next/image";
+"use client";
 
-export default function ONGWebsiteMockup() { return ( <div className="min-h-screen bg-white text-gray-800"> {/* HERO SECTION */} <section className="relative overflow-hidden bg-gradient-to-br from-green-700 via-emerald-600 to-teal-700 text-white"> <div className="absolute inset-0 bg-black/20"></div>
+import Image from "next/image";
+import { useState } from "react";
+
+export default function ONGWebsiteMockup() { 
+  
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [amount, setAmount] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("");
+  const [reference, setReference] = useState("");
+
+  const saveDonation = async () => {
+    try {
+      const response = await fetch("/api/donations", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          full_name: fullName,
+          email,
+          phone,
+          amount: Number(amount),
+          payment_method: paymentMethod,
+          transaction_reference: reference,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.message || "Erreur lors de l'enregistrement.");
+        return;
+      }
+
+      alert("Merci ! Votre don a été enregistré avec succès.");
+
+      setFullName("");
+      setEmail("");
+      setPhone("");
+      setAmount("");
+      setReference("");
+      setPaymentMethod("");
+    } catch (error) {
+      console.error(error);
+      alert("Une erreur est survenue.");
+    }
+  };
+
+
+  return ( <div className="min-h-screen bg-white text-gray-800"> {/* HERO SECTION */} <section className="relative overflow-hidden bg-gradient-to-br from-green-700 via-emerald-600 to-teal-700 text-white"> <div className="absolute inset-0 bg-black/20"></div>
 
 <div className="relative max-w-7xl mx-auto px-6 py-24 lg:py-32">
       <nav className="flex items-center justify-between mb-16">
@@ -71,49 +122,71 @@ export default function ONGWebsiteMockup() { return ( <div className="min-h-scre
               </div>
 
               <input
-                type="text"
+                type="number"
                 placeholder="Montant personnalisé"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
                 className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
               />
 
               <input
                 type="text"
                 placeholder="Nom complet"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
                 className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
               />
 
               <input
                 type="email"
                 placeholder="Adresse email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
               />
 
               <input
                 type="tel"
                 placeholder="Numéro de téléphone"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
+              />
+
+              <input
+                type="text"
+                placeholder="Référence de transaction"
+                value={reference}
+                onChange={(e) => setReference(e.target.value)}
                 className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
               />
 
               <div className="space-y-3 mb-6">
                 <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4">
                   <p className="font-bold text-blue-700">Airtel Money</p>
-                  <p className="text-gray-700">+243 000 000 001</p>
+                  <p className="text-gray-700">+243 977 100 048</p>
                 </div>
 
                 <div className="bg-orange-50 border border-orange-100 rounded-2xl p-4">
                   <p className="font-bold text-orange-600">Orange Money</p>
-                  <p className="text-gray-700">+243 000 000 002</p>
+                  <p className="text-gray-700">+243 850 555 008</p>
                 </div>
 
                 <div className="bg-green-50 border border-green-100 rounded-2xl p-4">
                   <p className="font-bold text-green-700">M-Pesa</p>
-                  <p className="text-gray-700">+243 000 000 003</p>
+                  <p className="text-gray-700">+243 829 226 658</p>
                 </div>
               </div>
 
               <div className="space-y-3">
-                <button className="w-full bg-green-600 hover:bg-green-700 transition text-white py-4 rounded-2xl font-bold text-lg shadow-lg">
-                  Confirmer le don Mobile Money
+                <button
+                  onClick={() => {
+                    setPaymentMethod("Mobile Money");
+                    saveDonation();
+                  }}
+                  className="w-full bg-green-600 hover:bg-green-700 transition text-white py-4 rounded-2xl font-bold text-lg shadow-lg"
+                >
+                  Confirmer le don mobile money
                 </button>
 
                 <button className="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-4 rounded-2xl font-bold shadow-lg">
