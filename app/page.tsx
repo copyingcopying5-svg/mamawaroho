@@ -214,35 +214,8 @@ export default function ONGWebsiteMockup() {
         </h3>
 
         <p className="max-w-2xl mx-auto text-lg text-gray-600">
-          Grâce aux dons et aux partenaires, nous aidons des centaines de familles chaque année.
+          Grâce aux dons et aux partenaires, nous venons en aide à des centaines d'enfants chaque année.
         </p>
-      </div>
-
-      <div className="grid md:grid-cols-3 gap-8">
-        {[
-          {
-            title: '22+',
-            desc: 'Enfants accompagnés',
-          },
-          {
-            title: '12+',
-            desc: 'Garçons',
-          },
-          {
-            title: '10+',
-            desc: 'Filles',
-          },
-        ].map((item, index) => (
-          <div
-            key={index}
-            className="bg-white rounded-[28px] p-10 shadow-sm hover:shadow-xl transition"
-          >
-            <h4 className="text-5xl font-black text-green-600 mb-4">
-              {item.title}
-            </h4>
-            <p className="text-lg text-gray-600">{item.desc}</p>
-          </div>
-        ))}
       </div>
     </div>
   </section>
@@ -290,10 +263,6 @@ export default function ONGWebsiteMockup() {
             <div className="p-8">
               <h4 className="text-2xl font-bold mb-4">{card.title}</h4>
               <p className="text-gray-600 leading-relaxed mb-6">{card.desc}</p>
-
-              <button className="text-green-700 font-bold hover:underline">
-                En savoir plus →
-              </button>
             </div>
           </div>
         ))}
