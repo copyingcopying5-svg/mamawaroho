@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import toast from "react-hot-toast";
+import { initiateCinetPayPayment } from "@/lib/payments/cinetpay";
 
 export default function ONGWebsiteMockup() { 
   
@@ -11,8 +13,106 @@ export default function ONGWebsiteMockup() {
   const [amount, setAmount] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("");
   const [reference, setReference] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const [errors, setErrors] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    amount: "",
+    reference: "",
+  });
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const phoneRegex = /^\+?[0-9]{9,15}$/;
+
+  const validateForm = () => {
+    const newErrors = {
+      fullName: "",
+      email: "",
+      phone: "",
+      amount: "",
+      reference: "",
+    };
+
+    const cleanName = fullName.trim();
+    const cleanEmail = email.trim();
+    const cleanPhone = phone.trim();
+    const cleanReference = reference.trim();
+    const donationAmount = Number(amount);
+
+    if (!cleanName) {
+      newErrors.fullName = "Veuillez saisir votre nom complet.";
+    } else if (cleanName.length < 3) {
+      newErrors.fullName = "Le nom doit contenir au moins 3 caractères.";
+    }
+
+    if (!cleanEmail) {
+      newErrors.email = "Veuillez saisir votre adresse email.";
+    } else if (!emailRegex.test(cleanEmail)) {
+      newErrors.email = "Adresse email invalide.";
+    }
+
+    if (!cleanPhone) {
+      newErrors.phone = "Veuillez saisir votre numéro de téléphone.";
+    } else if (!phoneRegex.test(cleanPhone)) {
+      newErrors.phone =
+        "Numéro invalide. Exemple : +243977100048.";
+    }
+
+    if (!amount) {
+      newErrors.amount = "Veuillez saisir un montant.";
+    } else if (isNaN(donationAmount)) {
+      newErrors.amount = "Montant invalide.";
+    } else if (donationAmount < 1) {
+      newErrors.amount = "Le montant minimum est de 1 USD.";
+    }
+
+    if (!cleanReference) {
+      newErrors.reference = "Veuillez saisir la référence.";
+    }
+
+    setErrors(newErrors);
+
+    return Object.values(newErrors).every((value) => value === "");
+  };
+
+const startCinetPay = async () => {
+  if (!validateForm()) return;
+
+  try {
+    const response = await fetch("/api/cinetpay/initiate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        fullName,
+        email,
+        phone,
+        amount: Number(amount),
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      toast.error(data.message);
+      return;
+    }
+
+    toast.success(data.message);
+
+    console.log(data);
+
+  } catch (error) {
+    console.error(error);
+    toast.error("Impossible de contacter le serveur.");
+  }
+};
 
   const saveDonation = async () => {
+    setLoading(true);
     try {
       const response = await fetch("/api/donations", {
         method: "POST",
@@ -36,7 +136,7 @@ export default function ONGWebsiteMockup() {
         return;
       }
 
-      alert("Merci ! Votre don a été enregistré avec succès.");
+      toast.success("Merci ! Votre don a été enregistré avec succès.");
 
       setFullName("");
       setEmail("");
@@ -45,9 +145,11 @@ export default function ONGWebsiteMockup() {
       setReference("");
       setPaymentMethod("");
     } catch (error) {
-      console.error(error);
-      alert("Une erreur est survenue.");
-    }
+        console.error(error);
+        toast.error("Une erreur est survenue.");
+      } finally {
+        setLoading(false);
+      }
   };
 
 
@@ -111,55 +213,170 @@ export default function ONGWebsiteMockup() {
               </div>
 
               <div className="grid grid-cols-3 gap-3 mb-6">
-                {[10, 25, 50].map((amount) => (
-                  <button
-                    key={amount}
-                    className="bg-gray-100 hover:bg-green-100 hover:text-green-700 transition rounded-2xl py-4 font-bold"
-                  >
-                    ${amount}
-                  </button>
-                ))}
+                  {[10, 25, 50].map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => setAmount(value.toString())}
+                      className={`rounded-2xl py-4 font-bold transition ${
+                        amount === value.toString()
+                          ? "bg-green-600 text-white"
+                          : "bg-gray-100 hover:bg-green-100 hover:text-green-700"
+                      }`}
+                    >
+                      ${value}
+                    </button>
+                  ))}
               </div>
 
-              <input
-                type="number"
-                placeholder="Montant personnalisé"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-                className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
-              />
+              <>
+                <input
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="Montant personnalisé"
+                  value={amount}
+                  onChange={(e) => {
+                    setAmount(e.target.value);
 
-              <input
-                type="text"
-                placeholder="Nom complet"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
-              />
+                    if (errors.amount) {
+                      setErrors((prev) => ({
+                        ...prev,
+                        amount: "",
+                      }));
+                    }
+                  }}
+                  className={`w-full rounded-2xl px-5 py-4 outline-none focus:ring-2 mb-2 ${
+                    errors.amount
+                      ? "border-2 border-red-500 focus:ring-red-300"
+                      : "border border-gray-200 focus:ring-green-500"
+                  }`}
+                />
 
-              <input
-                type="email"
-                placeholder="Adresse email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
-              />
+                {errors.amount && (
+                  <p className="text-red-500 text-sm mb-4">
+                    {errors.amount}
+                  </p>
+                )}
+              </>
 
-              <input
-                type="tel"
-                placeholder="Numéro de téléphone"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
-              />
+              <>
+                <input
+                  type="text"
+                  placeholder="Nom complet"
+                  value={fullName}
+                  onChange={(e) => {
+                    setFullName(e.target.value);
 
+                    if (errors.fullName) {
+                      setErrors((prev) => ({
+                        ...prev,
+                        fullName: "",
+                      }));
+                    }
+                  }}
+                  className={`w-full rounded-2xl px-5 py-4 outline-none focus:ring-2 mb-2 ${
+                    errors.fullName
+                      ? "border-2 border-red-500 focus:ring-red-300"
+                      : "border border-gray-200 focus:ring-green-500"
+                  }`}
+                />
+
+                {errors.fullName && (
+                  <p className="text-red-500 text-sm mb-4">
+                    {errors.fullName}
+                  </p>
+                )}
+              </>
+
+              <>
+                <input
+                  type="email"
+                  placeholder="Adresse email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+
+                    if (errors.email) {
+                      setErrors((prev) => ({
+                        ...prev,
+                        email: "",
+                      }));
+                    }
+                  }}
+                  className={`w-full rounded-2xl px-5 py-4 outline-none focus:ring-2 mb-2 ${
+                    errors.email
+                      ? "border-2 border-red-500 focus:ring-red-300"
+                      : "border border-gray-200 focus:ring-green-500"
+                  }`}
+                />
+
+                {errors.email && (
+                  <p className="text-red-500 text-sm mb-4">
+                    {errors.email}
+                  </p>
+                )}
+              </>
+
+              <>
+                <input
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="+243977100048"
+                  value={phone}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+
+                    if (errors.phone) {
+                      setErrors((prev) => ({
+                        ...prev,
+                        phone: "",
+                      }));
+                    }
+                  }}
+                  className={`w-full rounded-2xl px-5 py-4 outline-none focus:ring-2 mb-2 ${
+                    errors.phone
+                      ? "border-2 border-red-500 focus:ring-red-300"
+                      : "border border-gray-200 focus:ring-green-500"
+                  }`}
+                />
+
+                {errors.phone && (
+                  <p className="text-red-500 text-sm mb-4">
+                    {errors.phone}
+                  </p>
+                )}
+              </>
+
+             <>
               <input
                 type="text"
                 placeholder="Référence de transaction"
                 value={reference}
-                onChange={(e) => setReference(e.target.value)}
-                className="w-full border border-gray-200 rounded-2xl px-5 py-4 mb-5 outline-none focus:ring-2 focus:ring-green-500"
+                onChange={(e) => {
+                  setReference(e.target.value);
+
+                  if (errors.reference) {
+                    setErrors((prev) => ({
+                      ...prev,
+                      reference: "",
+                    }));
+                  }
+                }}
+                className={`w-full rounded-2xl px-5 py-4 outline-none focus:ring-2 mb-2 ${
+                  errors.reference
+                    ? "border-2 border-red-500 focus:ring-red-300"
+                    : "border border-gray-200 focus:ring-green-500"
+                }`}
               />
+
+              {errors.reference && (
+                <p className="text-red-500 text-sm mb-4">
+                  {errors.reference}
+                </p>
+              )}
+            </>
 
               <div className="space-y-3 mb-6">
                 <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4">
@@ -180,13 +397,26 @@ export default function ONGWebsiteMockup() {
 
               <div className="space-y-3">
                 <button
+                  disabled={loading}
                   onClick={() => {
+                    if (!validateForm()) return;
+
                     setPaymentMethod("Mobile Money");
                     saveDonation();
                   }}
-                  className="w-full bg-green-600 hover:bg-green-700 transition text-white py-4 rounded-2xl font-bold text-lg shadow-lg"
+                  className={`w-full py-4 rounded-2xl font-bold text-lg shadow-lg transition ${
+                    loading
+                      ? "bg-gray-400 cursor-not-allowed"
+                      : "bg-green-600 hover:bg-green-700 text-white"
+                  }`}
                 >
-                  Confirmer le don mobile money
+                  {loading ? "Traitement en cours..." : "Confirmer le don Mobile Money"}
+                </button>
+
+                <button
+                  onClick={startCinetPay}
+                  className="w-full bg-indigo-600 hover:bg-indigo-700 transition text-white py-4 rounded-2xl font-bold shadow-lg">
+                  Payer avec CinetPay (Bientôt disponible)
                 </button>
 
                 <button className="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-4 rounded-2xl font-bold shadow-lg">
@@ -242,23 +472,34 @@ export default function ONGWebsiteMockup() {
       <div className="grid lg:grid-cols-3 gap-8">
         {[
           {
-            title: 'Éducation',
-            desc: 'Soutien scolaire et accès à l école.',
+            title: "Éducation",
+            desc: "Soutien scolaire et accès à l'école.",
+            image: "/images/education.svg",
           },
           {
-            title: 'Santé',
-            desc: 'Soins médicaux et suivi sanitaire.',
+            title: "Santé",
+            desc: "Soins médicaux et suivi sanitaire.",
+            image: "/images/sante.svg",
           },
           {
-            title: 'Aide alimentaire',
-            desc: 'Repas équilibrés et aide nutritionnelle.',
+            title: "Aide alimentaire",
+            desc: "Repas équilibrés et aide nutritionnelle.",
+            image: "/images/alimentation.svg",
           },
         ].map((card, index) => (
           <div
             key={index}
             className="rounded-[30px] overflow-hidden shadow-lg hover:shadow-2xl transition border border-gray-100"
           >
-            <div className="h-56 bg-gradient-to-br from-green-400 to-teal-500"></div>
+            <div className="h-56 flex items-center justify-center bg-gray-50">
+              <Image
+                src={card.image}
+                alt={card.title}
+                width={180}
+                height={180}
+                className="object-contain"
+              />
+            </div>
 
             <div className="p-8">
               <h4 className="text-2xl font-bold mb-4">{card.title}</h4>
